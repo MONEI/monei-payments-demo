@@ -20,7 +20,7 @@ export const POST = async ({request}) => {
 
   try {
     // A payment `callbackUrl` sends the Payment itself, not an event envelope.
-    const payment = monei.verifySignature(raw, signature, env.MONEI_SIGNING_SECRET);
+    const payment = monei.verifySignature(raw, signature, env.MONEI_SIGNING_SECRET || undefined);
     console.log(`Callback — ${payment.id} is ${payment.status}`);
     // Fulfil the order here on `SUCCEEDED`, once per payment id: callbacks can repeat.
   } catch (error) {

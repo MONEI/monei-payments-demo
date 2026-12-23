@@ -1,11 +1,11 @@
 import {createHmac} from 'node:crypto';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import {Monei} from '@monei-js/node-sdk';
 
 const API_KEY = 'mk_test_0000000000000000000000000000000000000000';
 const SIGNING_SECRET = 'mksec_test';
-const env = {};
-vi.mock('../../lib/monei.js', () => ({monei: new Monei(API_KEY), env}));
+// Set before the import: the module reads the key once. dotenv never overrides a variable that is set.
+vi.stubEnv('MONEI_API_KEY', API_KEY);
+vi.stubEnv('MONEI_SIGNING_SECRET', SIGNING_SECRET);
 
 const {POST} = await import('./callback.js');
 
@@ -22,7 +22,7 @@ const post = (signatures) => {
 
 describe('callback signature', () => {
   beforeEach(() => {
-    env.MONEI_SIGNING_SECRET = SIGNING_SECRET;
+    vi.stubEnv('MONEI_SIGNING_SECRET', SIGNING_SECRET);
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
   });
@@ -36,8 +36,8 @@ describe('callback signature', () => {
     expect((await post({v1: 'the-default-account-key', v2: 'mksec_other'})).status).toBe(401);
   });
 
-  it('still accepts the default key without a signing secret', async () => {
-    delete env.MONEI_SIGNING_SECRET;
+  it('still accepts the default key with a blank signing secret', async () => {
+    vi.stubEnv('MONEI_SIGNING_SECRET', '');
     expect((await post({v1: API_KEY})).status).toBe(200);
   });
 });

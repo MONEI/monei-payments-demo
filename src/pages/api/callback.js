@@ -1,10 +1,11 @@
-import {monei} from '../../lib/monei.js';
+import {env, monei} from '../../lib/monei.js';
 
 export const prerender = false;
 
 /**
  * The signature covers the exact bytes sent, so the body is read as text and
- * verified before anything parses it.
+ * verified before anything parses it. A scoped key (`mk_`) verifies with its own signing
+ * secret; without one, the SDK verifies with the default API key.
  */
 export const POST = async ({request}) => {
   if (!monei) return new Response('Not configured', {status: 500});
@@ -19,7 +20,7 @@ export const POST = async ({request}) => {
 
   try {
     // A payment `callbackUrl` sends the Payment itself, not an event envelope.
-    const payment = monei.verifySignature(raw, signature);
+    const payment = monei.verifySignature(raw, signature, env.MONEI_SIGNING_SECRET);
     console.log(`Callback — ${payment.id} is ${payment.status}`);
     // Fulfil the order here on `SUCCEEDED`, once per payment id: callbacks can repeat.
   } catch (error) {

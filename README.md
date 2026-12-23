@@ -102,7 +102,7 @@ Bizum only appears for shoppers in Spain.
 
 ## Deployment
 
-The demo deploys to [Vercel](https://vercel.com) with the Astro adapter. Set `MONEI_ACCOUNT_ID` and `MONEI_API_KEY` in the project's environment variables. `PUBLIC_URL` is optional: without it, the return and webhook URLs use the host the request came in on.
+The demo deploys to [Vercel](https://vercel.com) with the Astro adapter. Set `MONEI_ACCOUNT_ID` and `MONEI_API_KEY` in the project's environment variables, and `MONEI_SIGNING_SECRET` when the key is a [scoped API key](https://docs.monei.com/guides/scoped-api-keys). `PUBLIC_URL` is optional: without it, the return and webhook URLs use the host the request came in on.
 
 Apple Pay also requires [registering the domain](https://docs.monei.com/payment-methods/apple-pay/#register-your-domain-with-apple-pay), and the verification file at `/.well-known/apple-developer-merchantid-domain-association` to be reachable. The file in this repo belongs to payments-demo.monei.com; download your own from the dashboard. A quick tunnel's hostname changes on every run, so testing Apple Pay through one means registering the domain again each time.
 

@@ -180,6 +180,7 @@ app.post('/api/payment', express.json(), async (req, res) => {
 app.post('/api/callback', express.raw({type: 'application/json'}), (req, res) => {
   let payment;
   try {
+    // With a scoped key (mk_…), pass its signing secret as the third argument.
     payment = monei.verifySignature(req.body.toString(), req.get('MONEI-Signature'));
   } catch {
     return res.sendStatus(401);
